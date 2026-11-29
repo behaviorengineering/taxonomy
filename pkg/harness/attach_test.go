@@ -518,6 +518,58 @@ func TestAttach_reusesSegmentChild(t *testing.T) {
 	}
 }
 
+func TestAttach_prefilledEssenceSkipsEssencer(t *testing.T) {
+	tracker := &countingEssencer{out: sampleEssence()}
+	h, err := CreateHarness(Config{
+		Judge:    &fakeJudge{choices: []string{ChoiceSkip}, scores: []float64{1}},
+		Author:   &fakeAuthor{},
+		Embedder: &fakeEmbedder{},
+		Essencer: tracker,
+		Strategy: StrategyAttach,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	pre := sampleEssence()
+	_, err = h.Operate(ctxWithDeadline(t), Op{
+		WorldContext: "w",
+		Text:         "msg",
+		Catalog:      emptyKindCatalog(t),
+		Essence:      &pre,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := tracker.calls.Load(); got != 0 {
+		t.Fatalf("essencer calls=%d", got)
+	}
+}
+
+func TestAttach_nilEssenceCallsEssencer(t *testing.T) {
+	tracker := &countingEssencer{out: sampleEssence()}
+	h, err := CreateHarness(Config{
+		Judge:    &fakeJudge{choices: []string{ChoiceSkip}, scores: []float64{1}},
+		Author:   &fakeAuthor{},
+		Embedder: &fakeEmbedder{},
+		Essencer: tracker,
+		Strategy: StrategyAttach,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = h.Operate(ctxWithDeadline(t), Op{
+		WorldContext: "w",
+		Text:         "msg",
+		Catalog:      emptyKindCatalog(t),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := tracker.calls.Load(); got != 1 {
+		t.Fatalf("essencer calls=%d", got)
+	}
+}
+
 func TestApply_breadcrumb(t *testing.T) {
 	vocab := catalog.Vocabulary{ID: "inbox-kind", Label: "Kind"}
 	ess := sampleEssence()
