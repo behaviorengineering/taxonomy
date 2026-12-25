@@ -20,3 +20,11 @@ Load `ai-copilots/skills/taxonomy-ops/SKILL.md` before changing Operate, Apply, 
 ## Release
 
 Tag minors manually (`v0.4.0` for Attach). Consumers pin `go.mod` and submodule gitlinks together.
+
+## SonarCloud
+
+This repository is scanned by SonarCloud. The SonarCloud organization is `behaviorengineering`. The project key is `behaviorengineering_taxonomy`.
+
+SonarCloud uses Autoscan (automatic analysis) on `main` and on pull requests. The quality gate requires new-code security rating A.
+
+This repository has no `providers/switchyard` submodule, so the Switchyard `sonar.exclusions` entry does not apply.
