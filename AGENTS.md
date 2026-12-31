@@ -15,7 +15,7 @@ Portable taxonomy library for hierarchical vocabularies and the Operate harness.
 | `walk` (default) | Judge, Author |
 | `attach` | Judge, Author, Embedder, Essencer |
 
-Load `ai-copilots/skills/taxonomy-ops/SKILL.md` before changing Operate, Apply, or catalog path helpers.
+Load `.agents/skills/taxonomy-ops/SKILL.md` before changing Operate, Apply, or catalog path helpers.
 
 ## Release
 

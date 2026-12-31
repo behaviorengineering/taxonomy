@@ -59,4 +59,4 @@ Terms may declare `patterns` (per-field regex, compiled at build) and optional `
 
 ## Agents
 
-See [AGENTS.md](AGENTS.md) and [ai-copilots/](ai-copilots/).
+See [AGENTS.md](AGENTS.md) and [.agents/](.agents/).

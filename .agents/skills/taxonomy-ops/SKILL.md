@@ -1,3 +1,12 @@
+---
+name: taxonomy-ops
+description: >-
+  Operates hierarchical taxonomy catalogs with the Walk or Attach strategy, and
+  sets the cosine thresholds, drafts and host integration rules for each. Use
+  when calling CreateHarness, Operate or Apply, choosing between Walk and
+  Attach, wiring a host to the taxonomy library, or tagging a release.
+---
+
 # taxonomy-ops
 
 Operate hierarchical catalogs with **Walk** (Judge tree hop + Author on skip) or **Attach** (Essence, embeddings, alias / Walk reinforce / breadcrumb create).
